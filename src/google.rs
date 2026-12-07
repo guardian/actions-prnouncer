@@ -49,7 +49,8 @@ impl GoogleChatMessage {
             .body(serde_json::to_string(&self)?)
             .header("User-Agent", "GU-PR-Bot")
             .send()
-            .await?;
+            .await
+            .map_err(|err| err.without_url())?;
 
         if response
             .status()
@@ -69,15 +70,13 @@ impl GoogleChatMessage {
             tokio::time::sleep(time::Duration::from_millis(sleep_interval_ms)).await;
             Box::pin(self.send(webhook_url, thread_key, attempt + 1)).await
         } else {
-            let response_text = response.text().await.context(format!(
-                "Failed to get response from: {} after {} attempts",
-                webhook_url, attempt
-            ))?;
+            let response_text = response
+                .text()
+                .await
+                .context(format!("Failed to get response after {} attempts", attempt))?;
 
-            serde_json::from_str(&response_text).context(format!(
-                "Failed to parse JSON when querying {}: {}",
-                webhook_url, response_text
-            ))
+            serde_json::from_str(&response_text)
+                .context(format!("Failed to parse JSON: {}", response_text))
         }
     }
 }
