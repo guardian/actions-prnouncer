@@ -1,4 +1,4 @@
-FROM rust:1.79 AS build
+FROM rust:1.100.1 AS build
 
 COPY ./src ./src
 COPY ./Cargo.toml ./Cargo.toml
