@@ -71,12 +71,12 @@ impl GoogleChatMessage {
         } else {
             let response_text = response.text().await.context(format!(
                 "Failed to get response from: {} after {} attempts",
-                &webhook_url, attempt
+                webhook_url, attempt
             ))?;
 
             serde_json::from_str(&response_text).context(format!(
                 "Failed to parse JSON when querying {}: {}",
-                &webhook_url, response_text
+                webhook_url, response_text
             ))
         }
     }

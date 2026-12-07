@@ -63,11 +63,11 @@ impl GithubPullRequest {
             .await?
             .text()
             .await
-            .context(format!("Failed to get response from: {}", &api_url))?;
+            .context(format!("Failed to get response from: {}", api_url))?;
 
         serde_json::from_str(&response).context(format!(
             "Failed to parse JSON when querying {}: {}",
-            &api_url, response
+            api_url, response
         ))
     }
 
@@ -82,11 +82,11 @@ impl GithubPullRequest {
             .await?
             .text()
             .await
-            .context(format!("Failed to get response from: {}", &api_url))?;
+            .context(format!("Failed to get response from: {}", api_url))?;
 
         serde_json::from_str(&response).context(format!(
             "Failed to parse JSON when querying {}: {}",
-            &api_url, response
+            api_url, response
         ))
     }
 }
@@ -106,11 +106,11 @@ impl GithubUser {
             .await?
             .text()
             .await
-            .context(format!("Failed to get response from: {}", &api_url))?;
+            .context(format!("Failed to get response from: {}", api_url))?;
 
         serde_json::from_str(&response).context(format!(
             "Failed to parse JSON when querying {}: {}",
-            &api_url, response
+            api_url, response
         ))
     }
 }
